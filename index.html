@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>¿Me amas, mi Chamoy? 🌶️💖</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Dancing+Script:wght@700&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff2e63, #ff5e9e, #ff8dc7);
+    background-size: 300% 300%;
+    animation: gradientMove 15s ease infinite;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    text-align: center;
+    padding: 20px 15px;
+    overflow-x: hidden;
+  }
+
+  @keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3rem, 12vw, 4.5rem);
+    margin: 15px 0 8px;
+    color: #fff;
+    text-shadow: 0 0 15px #ff1493, 0 0 30px #ff69b4;
+    letter-spacing: 1px;
+  }
+
+  .subtitle {
+    font-size: clamp(1.2rem, 5vw, 1.5rem);
+    margin: 10px 0 25px;
+    color: #ffe5ec;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+  }
+
+  .gato {
+    max-width: 85vw;
+    width: 260px;
+    border-radius: 40px;
+    border: 6px solid #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 25px #ff69b4;
+    transition: all 0.4s ease;
+    margin: 15px auto;
+    display: block;
+  }
+
+  .buttons {
+    margin: 30px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  button {
+    padding: 18px 60px;
+    font-size: clamp(1.4rem, 6vw, 1.8rem);
+    font-weight: bold;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    min-width: 220px;
+    touch-action: manipulation;
+  }
+
+  #si {
+    background: linear-gradient(45deg, #ff3366, #ff6699);
+    color: white;
+    transform: scale(1);
+  }
+
+  #si:active {
+    transform: scale(1.12);
+    box-shadow: 0 10px 30px #ff1493aa;
+  }
+
+  #no {
+    background: linear-gradient(45deg, #6b48ff, #9d4edd);
+    color: white;
+  }
+
+  #no:active {
+    transform: translateY(-3px);
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 1.6em;
+    pointer-events: none;
+    animation: float 5s linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    15% { opacity: 0.9; }
+    100% { transform: translateY(-120vh) rotate(480deg); opacity: 0; }
+  }
+
+  @media (min-width: 600px) {
+    .buttons { flex-direction: row; justify-content: center; }
+    button { min-width: 180px; padding: 16px 50px; }
+    .gato { width: 300px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Me amas ? :c</h1>
+<p class="subtitle">dime que si polfi
+<img id="gato" class="gato" src="https://w0.peakpx.com/wallpaper/275/266/HD-wallpaper-cute-kitty-cute-kitty-heart-cat-pink.jpg" alt="gatito cute con corazoncitos">
+
+<div class="buttons">
+  <button id="si" onclick="clickSi()">SHI uwu</button>
+  <button id="no" onclick="clickNo()">nao</button>
+</div>
+
+<script>
+let tamañoSi = 1;
+let heartsInterval;
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerHTML = ['❤️', '💕', '🌶️', '😍', '💖', '🥰'][Math.floor(Math.random()*6)];
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+
+function clickNo() {
+  tamañoSi += 0.35;
+  const btnSi = document.getElementById('si');
+  btnSi.style.transform = `scale(${tamañoSi})`;
+  btnSi.innerHTML = `SHI${' ❤️'.repeat(Math.min(Math.floor(tamañoSi*2.5), 8))}`;
+  
+  for(let i = 0; i < 4; i++) createHeart();
+}
+
+function clickSi() {
+  clearInterval(heartsInterval);
+  
+  document.getElementById('gato').src = 'https://thumbs.dreamstime.com/b/kawaii-kittens-sticker-image-style-art-meme-animated-gifs-isolated-white-background-ai-generated-283339156.jpg';
+  
+  document.body.innerHTML = `
+    <h1 style="font-size: clamp(3.5rem, 14vw, 5.5rem); margin-top: 25vh;">osiosiosi</h1>
+    <img src="https://thumbs.dreamstime.com/b/cartoon-style-cat-heart-shaped-eyes-blushing-ch-cheeks-sits-against-soft-pink-background-surrounding-red-384100301.jpg" 
+         style="max-width:85vw; width:320px; border-radius:50px; border:8px solid #fff; box-shadow:0 0 50px #ff1493; margin:20px auto; display:block;">
+    <p style="font-size: clamp(1.4rem, 6vw, 2rem); margin-top:20px;">tamo musho amool <3 </p>
+  `;
+  
+  heartsInterval = setInterval(createHeart, 350);
+}
+
+// corazoncitos suaves de fondo
+setInterval(createHeart, 1000);
+</script>
+
+</body>
+</html>
